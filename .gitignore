@@ -14,9 +14,8 @@ dfx_runtime.txt
 *.pb
 webtalk*
 
-# Bitstream đã biên dịch (fpga/bitstream/voicebridge_full.bit) PHẢI được đưa lên git,
-# để người mới nạp ngay mà không cần cài Vivado để build.
-# (Không ignore file *.bit)
+# File nạp fpga/bitstream/voicebridge_full.bit do build.bat tạo ra.
+# Không ignore: có thể đưa lên git sau khi đã thử trên board thật.
 
 # ---- Python ----
 .venv/

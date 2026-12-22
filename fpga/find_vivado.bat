@@ -14,7 +14,7 @@ if not defined VIVADO (
   where vivado >nul 2>nul && set "VIVADO=vivado"
 )
 if not defined VIVADO (
-  echo [LOI] Khong tim thay Vivado. Hay cai Vivado ^(xem README, muc 4^),
+  echo [LOI] Khong tim thay Vivado. Hay cai Vivado ^(xem README, muc 2.1^),
   echo       hoac dat duong dan:  set VIVADO_BAT=C:\duong\dan\vivado.bat
   exit /b 1
 )

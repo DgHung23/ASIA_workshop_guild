@@ -3,7 +3,7 @@ rem Cai moi truong Python cho VoiceBridge (chi can chay 1 lan).
 cd /d "%~dp0"
 py -3.12 --version >nul 2>nul
 if errorlevel 1 (
-  echo [LOI] Chua cai Python 3.12. Xem README, muc 5.1.
+  echo [LOI] Chua cai Python 3.12. Xem README, muc 2.2.
   pause & exit /b 1
 )
 echo [1/3] Tao moi truong .venv ...

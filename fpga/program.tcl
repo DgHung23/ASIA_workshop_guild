@@ -9,7 +9,7 @@ if {$arg ne "" && $arg ne "check"} { set bit [file normalize $arg] }
 
 if {$arg ne "check" && ![file exists $bit]} {
     puts "ERROR: bitstream not found: $bit"
-    puts "Run build.bat first, or restore fpga/bitstream/voicebridge_full.bit."
+    puts "Run build.bat first."
     exit 1
 }
 

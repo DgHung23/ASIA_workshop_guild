@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1240" width="1200" height="1240">
-<rect x="0" y="0" width="1200" height="1240" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1050" width="1200" height="1050">
+<rect x="0" y="0" width="1200" height="1050" fill="#ffffff"/>
 <text x="600.0" y="48" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">Cách đọc cổng Pmod 12 chân trên Basys 3</text>
 <text x="600.0" y="84" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#555555">Đặt board nằm ngửa, công tắc gạt về phía bạn, cổng USB ở phía xa</text>
 <text x="40" y="135" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#0d2b52">A. Nhìn từ trên xuống: cổng nào nằm ở đâu</text>
@@ -120,35 +120,4 @@
 <text x="350" y="1012" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#d32f2f">3V3</text>
 <text x="450" y="1012" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#212121">GND</text>
 <text x="700" y="1012" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#555555">◄─ chân tín hiệu 4, 3, 2, 1 ─►</text>
-<text x="40" y="1070" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#0d2b52">C. Đếm lỗ từ phía USB (xa) về phía công tắc (gần)</text>
-<text x="290" y="1122" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">JA (cạnh trái)</text>
-<text x="330" y="1122" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#757575">USB</text>
-<rect x="378" y="1091" width="84" height="46" rx="8" fill="#d32f2f" stroke="#424242" stroke-width="2"/>
-<text x="420" y="1123" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">3V3</text>
-<rect x="483" y="1091" width="84" height="46" rx="8" fill="#212121" stroke="#424242" stroke-width="2"/>
-<text x="525" y="1123" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">GND</text>
-<rect x="588" y="1091" width="84" height="46" rx="8" fill="#f6d743" stroke="#424242" stroke-width="2"/>
-<text x="630" y="1123" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#111111">4</text>
-<rect x="693" y="1091" width="84" height="46" rx="8" fill="#f6d743" stroke="#424242" stroke-width="2"/>
-<text x="735" y="1123" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#111111">3</text>
-<rect x="798" y="1091" width="84" height="46" rx="8" fill="#f6d743" stroke="#424242" stroke-width="2"/>
-<text x="840" y="1123" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#111111">2</text>
-<rect x="903" y="1091" width="84" height="46" rx="8" fill="#f6d743" stroke="#424242" stroke-width="2"/>
-<text x="945" y="1123" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#111111">1</text>
-<text x="1000" y="1122" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#757575">công tắc</text>
-<text x="290" y="1184" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">JB, JC (cạnh phải)</text>
-<text x="330" y="1184" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#757575">USB</text>
-<rect x="378" y="1153" width="84" height="46" rx="8" fill="#f6d743" stroke="#424242" stroke-width="2"/>
-<text x="420" y="1185" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#111111">1</text>
-<rect x="483" y="1153" width="84" height="46" rx="8" fill="#f6d743" stroke="#424242" stroke-width="2"/>
-<text x="525" y="1185" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#111111">2</text>
-<rect x="588" y="1153" width="84" height="46" rx="8" fill="#f6d743" stroke="#424242" stroke-width="2"/>
-<text x="630" y="1185" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#111111">3</text>
-<rect x="693" y="1153" width="84" height="46" rx="8" fill="#f6d743" stroke="#424242" stroke-width="2"/>
-<text x="735" y="1185" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#111111">4</text>
-<rect x="798" y="1153" width="84" height="46" rx="8" fill="#212121" stroke="#424242" stroke-width="2"/>
-<text x="840" y="1185" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">GND</text>
-<rect x="903" y="1153" width="84" height="46" rx="8" fill="#d32f2f" stroke="#424242" stroke-width="2"/>
-<text x="945" y="1185" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#ffffff">3V3</text>
-<text x="1000" y="1184" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#757575">công tắc</text>
 </svg>
