@@ -1,141 +1,204 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1230" width="1400" height="1230">
-<rect x="0" y="0" width="1400" height="1230" fill="#ffffff"/>
-<text x="700.0" y="48" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">Sơ đồ đi dây toàn bộ</text>
-<text x="700.0" y="84" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#555555">Nhìn từ trên xuống. Công tắc gạt về phía bạn, cổng USB ở phía xa. Chỉ dùng dãy lỗ TRÊN (1–6).</text>
-<rect x="470" y="130" width="340" height="1040" rx="18" fill="#1f4f91" stroke="#0d2b52" stroke-width="4"/>
-<rect x="590" y="117" width="100" height="34" rx="6" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
-<text x="640" y="140" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#212121">USB</text>
-<text x="640" y="645" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#ffffff">BASYS 3</text>
-<text x="640" y="683" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#dbe7f7">giữ BTNU để nói</text>
-<text x="640" y="1145" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#ffffff">▼ công tắc gạt (gần bạn)</text>
-<rect x="473" y="210" width="44" height="360" rx="8" fill="#111111" stroke="#000000" stroke-width="2"/>
-<text x="495" y="196" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#ffffff">JA</text>
-<rect x="763" y="210" width="44" height="360" rx="8" fill="#111111" stroke="#000000" stroke-width="2"/>
-<text x="785" y="196" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#ffffff">JB</text>
-<rect x="763" y="730" width="44" height="360" rx="8" fill="#111111" stroke="#000000" stroke-width="2"/>
-<text x="785" y="716" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#ffffff">JC</text>
-<rect x="40" y="180" width="230" height="420" rx="16" fill="#f5f5f5" stroke="#424242" stroke-width="3"/>
-<text x="60" y="222" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#212121">Mic</text>
-<text x="60" y="254" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#212121">INMP441</text>
-<circle cx="100" cy="360" r="46" fill="#263238" stroke="#b8860b" stroke-width="7"/>
-<rect x="85" y="345" width="30" height="30" rx="4" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
-<path d="M270,240 L495,240" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="240" r="10" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
-<text x="250" y="248" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">VDD</text>
-<path d="M270,300 L495,300" fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="300" r="10" fill="#212121" stroke="#ffffff" stroke-width="3"/>
-<text x="250" y="308" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">GND</text>
-<path d="M270,360 L495,360" fill="none" stroke="#757575" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="360" r="10" fill="#757575" stroke="#ffffff" stroke-width="3"/>
-<text x="250" y="368" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">L/R</text>
-<path d="M270,420 L495,420" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="420" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="3"/>
-<text x="250" y="428" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">SD</text>
-<path d="M270,480 L495,480" fill="none" stroke="#1565c0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="480" r="10" fill="#1565c0" stroke="#ffffff" stroke-width="3"/>
-<text x="250" y="488" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">WS</text>
-<path d="M270,540 L495,540" fill="none" stroke="#ef6c00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="270" cy="540" r="10" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/>
-<text x="250" y="548" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">SCK</text>
-<rect x="990" y="185" width="380" height="410" rx="14" fill="#e8f5e9" stroke="#1b5e20" stroke-width="3"/>
-<text x="1225" y="350" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#212121">LCD1602</text>
-<text x="1225" y="384" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#555555">(đã hàn sẵn I2C)</text>
-<rect x="1100" y="410" width="250" height="80" rx="8" fill="#9ccc65" stroke="#33691e" stroke-width="3"/>
-<text x="1225" y="460" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="middle" fill="#1b3a0a">Hello!</text>
-<path d="M785,240 L990,240" fill="none" stroke="#ef6c00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="990" cy="240" r="10" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/>
-<text x="1006" y="248" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">SCL</text>
-<path d="M785,300 L990,300" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="990" cy="300" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="3"/>
-<text x="1006" y="308" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">SDA</text>
-<path d="M785,480 L990,480" fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="990" cy="480" r="10" fill="#212121" stroke="#ffffff" stroke-width="3"/>
-<text x="1006" y="488" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">GND</text>
-<path d="M785,540 L990,540" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="990" cy="540" r="10" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
-<text x="1006" y="548" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">VCC</text>
-<rect x="990" y="730" width="180" height="425" rx="14" fill="#6a1b9a" stroke="#38006b" stroke-width="3"/>
-<text x="1156" y="800" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#ffffff">MAX</text>
-<text x="1156" y="826" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="end" fill="#ffffff">98357A</text>
-<text x="1004" y="767" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">LRC</text>
-<text x="1004" y="827" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">BCLK</text>
-<text x="1004" y="887" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">DIN</text>
-<text x="1004" y="947" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">GAIN</text>
-<text x="1004" y="1007" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">SD</text>
-<text x="1004" y="1067" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">GND</text>
-<text x="1004" y="1127" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">Vin</text>
-<path d="M785,760 L990,760" fill="none" stroke="#1565c0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="990" cy="760" r="10" fill="#1565c0" stroke="#ffffff" stroke-width="3"/>
-<path d="M785,820 L990,820" fill="none" stroke="#ef6c00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="990" cy="820" r="10" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/>
-<path d="M785,880 L990,880" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="990" cy="880" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="3"/>
-<path d="M785,1000 C887.5,1000 887.5,1060 990,1060" fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="990" cy="1060" r="10" fill="#212121" stroke="#ffffff" stroke-width="3"/>
-<path d="M785,1060 C887.5,1060 887.5,1120 990,1120" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="990" cy="1120" r="10" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
-<circle cx="990" cy="940" r="9" fill="#ffffff" stroke="#757575" stroke-width="3"/>
-<text x="1070" y="947" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#e1bee7">(trống)</text>
-<circle cx="990" cy="1000" r="9" fill="#ffffff" stroke="#757575" stroke-width="3"/>
-<text x="1070" y="1007" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#e1bee7">(trống)</text>
-<rect x="1140" y="885" width="36" height="110" rx="6" fill="#2e7d32" stroke="#1b5e20" stroke-width="2"/>
-<path d="M1176,915 C1215,915 1205,895 1240,895" fill="none" stroke="#c62828" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1176,965 C1215,965 1205,985 1240,985" fill="none" stroke="#263238" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1158" y="922" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">+</text>
-<text x="1158" y="972" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">−</text>
-<circle cx="1300" cy="940" r="70" fill="#cfd8dc" stroke="#37474f" stroke-width="5"/>
-<circle cx="1300" cy="940" r="34" fill="#607d8b" stroke="#37474f" stroke-width="3"/>
-<text x="1300" y="1045" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#212121">Loa 4–8 Ω</text>
-<circle cx="495" cy="240" r="13" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
-<text x="527" y="247" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA6 3V3</text>
-<circle cx="495" cy="300" r="13" fill="#212121" stroke="#ffffff" stroke-width="3"/>
-<text x="527" y="307" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA5 GND</text>
-<circle cx="495" cy="360" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="527" y="367" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA4</text>
-<circle cx="495" cy="420" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="527" y="427" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA3</text>
-<circle cx="495" cy="480" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="527" y="487" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA2</text>
-<circle cx="495" cy="540" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="527" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA1</text>
-<circle cx="785" cy="240" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="247" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB1</text>
-<circle cx="785" cy="300" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="307" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB2</text>
-<circle cx="785" cy="360" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="367" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB3</text>
-<circle cx="785" cy="420" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="427" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB4</text>
-<circle cx="785" cy="480" r="13" fill="#212121" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="487" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB5 GND</text>
-<circle cx="785" cy="540" r="13" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB6 3V3</text>
-<circle cx="785" cy="760" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="767" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC1</text>
-<circle cx="785" cy="820" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="827" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC2</text>
-<circle cx="785" cy="880" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="887" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC3</text>
-<circle cx="785" cy="940" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="947" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC4</text>
-<circle cx="785" cy="1000" r="13" fill="#212121" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="1007" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC5 GND</text>
-<circle cx="785" cy="1060" r="13" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
-<text x="753" y="1067" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC6 3V3</text>
-<text x="40" y="660" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">Màu trong hình:</text>
-<path d="M45,693 L100,693" fill="none" stroke="#d32f2f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="115" y="700" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">nguồn 3,3 V</text>
-<path d="M45,731 L100,731" fill="none" stroke="#212121" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="115" y="738" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">GND (0 V)</text>
-<path d="M45,769 L100,769" fill="none" stroke="#ef6c00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="115" y="776" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">tín hiệu</text>
-<path d="M45,807 L100,807" fill="none" stroke="#1565c0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="115" y="814" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">tín hiệu</text>
-<path d="M45,845 L100,845" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="115" y="852" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">tín hiệu</text>
-<text x="40" y="910" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#555555">Dây của bạn màu gì cũng được.</text>
-<rect x="30" y="945" width="400" height="120" rx="12" fill="#ffebee" stroke="#d32f2f" stroke-width="3"/>
-<text x="50" y="985" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#d32f2f">⚠ Tất cả chạy 3,3 V</text>
-<text x="50" y="1018" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">Không cấp 5 V cho mic, loa</text>
-<text x="50" y="1046" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">hay LCD trong sơ đồ này.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1310" width="1500" height="1310">
+<rect x="0" y="0" width="1500" height="1310" fill="#ffffff"/>
+<text x="750.0" y="48" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">Sơ đồ đi dây toàn bộ (dùng nguồn 5 V và loa của PB-503A)</text>
+<text x="750.0" y="84" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#555555">Ô [+5V] và [GND] nghĩa là cắm vào đúng ray đó trên PB-503A. Trên Basys 3 chỉ dùng dãy lỗ TRÊN.</text>
+<rect x="445" y="130" width="320" height="1040" rx="18" fill="#1f4f91" stroke="#0d2b52" stroke-width="4"/>
+<rect x="555" y="117" width="100" height="34" rx="6" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+<text x="605" y="140" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#212121">USB</text>
+<text x="605" y="645" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#ffffff">BASYS 3</text>
+<text x="605" y="683" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#dbe7f7">giữ BTNU để nói</text>
+<text x="605" y="1145" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#ffffff">▼ công tắc gạt (gần bạn)</text>
+<rect x="448" y="210" width="44" height="360" rx="8" fill="#111111" stroke="#000000" stroke-width="2"/>
+<text x="470" y="196" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#ffffff">JA</text>
+<rect x="718" y="210" width="44" height="360" rx="8" fill="#111111" stroke="#000000" stroke-width="2"/>
+<text x="740" y="196" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#ffffff">JB</text>
+<rect x="718" y="730" width="44" height="360" rx="8" fill="#111111" stroke="#000000" stroke-width="2"/>
+<text x="740" y="716" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#ffffff">JC</text>
+<rect x="30" y="180" width="200" height="420" rx="16" fill="#f5f5f5" stroke="#424242" stroke-width="3"/>
+<text x="48" y="222" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#212121">Mic</text>
+<text x="48" y="254" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#212121">INMP441</text>
+<circle cx="85" cy="360" r="40" fill="#263238" stroke="#b8860b" stroke-width="7"/>
+<rect x="70" y="345" width="30" height="30" rx="4" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+<path d="M230,240 L470,240" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="230" cy="240" r="10" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
+<text x="212" y="248" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">VDD</text>
+<path d="M230,300 L470,300" fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="230" cy="300" r="10" fill="#212121" stroke="#ffffff" stroke-width="3"/>
+<text x="212" y="308" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">GND</text>
+<path d="M230,360 L470,360" fill="none" stroke="#757575" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="230" cy="360" r="10" fill="#757575" stroke="#ffffff" stroke-width="3"/>
+<text x="212" y="368" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">L/R</text>
+<path d="M230,420 L470,420" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="230" cy="420" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="3"/>
+<text x="212" y="428" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">SD</text>
+<path d="M230,480 L470,480" fill="none" stroke="#1565c0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="230" cy="480" r="10" fill="#1565c0" stroke="#ffffff" stroke-width="3"/>
+<text x="212" y="488" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">WS</text>
+<path d="M230,540 L470,540" fill="none" stroke="#ef6c00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="230" cy="540" r="10" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/>
+<text x="212" y="548" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" fill="#212121">SCK</text>
+<rect x="880" y="185" width="180" height="400" rx="12" fill="#1e40af" stroke="#0b1e5b" stroke-width="3"/>
+<text x="970" y="355" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">Mạch</text>
+<text x="970" y="382" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">chuyển</text>
+<text x="970" y="409" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">mức</text>
+<text x="894" y="208" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#bbdefb">LV = 3,3 V</text>
+<text x="1046" y="208" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#bbdefb">HV = 5 V</text>
+<rect x="1260" y="185" width="220" height="400" rx="14" fill="#e8f5e9" stroke="#1b5e20" stroke-width="3"/>
+<text x="1400" y="330" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#212121">LCD1602</text>
+<text x="1400" y="362" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#212121">+ I2C</text>
+<rect x="1335" y="385" width="130" height="56" rx="6" fill="#9ccc65" stroke="#33691e" stroke-width="3"/>
+<text x="1400" y="421" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="middle" fill="#1b3a0a">Hello!</text>
+<path d="M740,240 L880,240" fill="none" stroke="#ef6c00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="880" cy="240" r="10" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/>
+<text x="893" y="247" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">LV1</text>
+<path d="M740,300 L880,300" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="880" cy="300" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="3"/>
+<text x="893" y="307" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">LV2</text>
+<path d="M740,480 L880,480" fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="880" cy="480" r="10" fill="#212121" stroke="#ffffff" stroke-width="3"/>
+<text x="893" y="487" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">GND</text>
+<path d="M740,540 L880,540" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="880" cy="540" r="10" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
+<text x="893" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">LV</text>
+<path d="M1060,240 L1260,240" fill="none" stroke="#ef6c00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1060" cy="240" r="10" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/>
+<circle cx="1260" cy="240" r="10" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/>
+<text x="1047" y="247" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">HV1</text>
+<text x="1274" y="248" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">SCL</text>
+<path d="M1060,300 L1260,300" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1060" cy="300" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="3"/>
+<circle cx="1260" cy="300" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="3"/>
+<text x="1047" y="307" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">HV2</text>
+<text x="1274" y="308" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">SDA</text>
+<path d="M1060,480 L1085,480" fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1060" cy="480" r="10" fill="#212121" stroke="#ffffff" stroke-width="3"/>
+<rect x="1085" y="462" width="62" height="36" rx="8" fill="#212121" stroke="#ffffff" stroke-width="2"/>
+<text x="1116" y="487" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">GND</text>
+<path d="M1260,480 L1235,480" fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1260" cy="480" r="10" fill="#212121" stroke="#ffffff" stroke-width="3"/>
+<rect x="1173" y="462" width="62" height="36" rx="8" fill="#212121" stroke="#ffffff" stroke-width="2"/>
+<text x="1204" y="487" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">GND</text>
+<text x="1047" y="487" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">GND</text>
+<text x="1274" y="488" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">GND</text>
+<path d="M1060,540 L1085,540" fill="none" stroke="#c2185b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1060" cy="540" r="10" fill="#c2185b" stroke="#ffffff" stroke-width="3"/>
+<rect x="1085" y="522" width="62" height="36" rx="8" fill="#c2185b" stroke="#ffffff" stroke-width="2"/>
+<text x="1116" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">+5V</text>
+<path d="M1260,540 L1235,540" fill="none" stroke="#c2185b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1260" cy="540" r="10" fill="#c2185b" stroke="#ffffff" stroke-width="3"/>
+<rect x="1173" y="522" width="62" height="36" rx="8" fill="#c2185b" stroke="#ffffff" stroke-width="2"/>
+<text x="1204" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">+5V</text>
+<text x="1047" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">HV</text>
+<text x="1274" y="548" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">VCC</text>
+<rect x="910" y="730" width="170" height="425" rx="14" fill="#6a1b9a" stroke="#38006b" stroke-width="3"/>
+<text x="1068" y="800" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#ffffff">MAX</text>
+<text x="1068" y="826" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#ffffff">98357A</text>
+<text x="924" y="767" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">LRC</text>
+<text x="924" y="827" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">BCLK</text>
+<text x="924" y="887" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">DIN</text>
+<text x="924" y="947" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">GAIN</text>
+<text x="924" y="1007" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">SD</text>
+<text x="924" y="1067" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">GND</text>
+<text x="924" y="1127" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#ffffff">Vin</text>
+<path d="M740,760 L910,760" fill="none" stroke="#1565c0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="910" cy="760" r="10" fill="#1565c0" stroke="#ffffff" stroke-width="3"/>
+<path d="M740,820 L910,820" fill="none" stroke="#ef6c00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="910" cy="820" r="10" fill="#ef6c00" stroke="#ffffff" stroke-width="3"/>
+<path d="M740,880 L910,880" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="910" cy="880" r="10" fill="#2e7d32" stroke="#ffffff" stroke-width="3"/>
+<circle cx="910" cy="940" r="9" fill="#ffffff" stroke="#757575" stroke-width="3"/>
+<text x="988" y="947" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#e1bee7">(trống)</text>
+<circle cx="910" cy="1000" r="9" fill="#ffffff" stroke="#757575" stroke-width="3"/>
+<text x="988" y="1007" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#e1bee7">(trống)</text>
+<path d="M910,1060 L877,1060" fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="910" cy="1060" r="10" fill="#212121" stroke="#ffffff" stroke-width="3"/>
+<rect x="815" y="1042" width="62" height="36" rx="8" fill="#212121" stroke="#ffffff" stroke-width="2"/>
+<text x="846" y="1067" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">GND</text>
+<path d="M910,1120 L877,1120" fill="none" stroke="#c2185b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="910" cy="1120" r="10" fill="#c2185b" stroke="#ffffff" stroke-width="3"/>
+<rect x="815" y="1102" width="62" height="36" rx="8" fill="#c2185b" stroke="#ffffff" stroke-width="2"/>
+<text x="846" y="1127" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">+5V</text>
+<path d="M740,1000 L805,1000" fill="none" stroke="#212121" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="740" cy="1000" r="10" fill="#212121" stroke="#ffffff" stroke-width="3"/>
+<rect x="805" y="982" width="62" height="36" rx="8" fill="#212121" stroke="#ffffff" stroke-width="2"/>
+<text x="836" y="1007" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff">GND</text>
+<rect x="1050" y="885" width="36" height="110" rx="6" fill="#2e7d32" stroke="#1b5e20" stroke-width="2"/>
+<text x="1068" y="922" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">+</text>
+<text x="1068" y="972" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">−</text>
+<rect x="1220" y="750" width="250" height="300" rx="16" fill="#eceff1" stroke="#546e7a" stroke-width="3"/>
+<circle cx="1345" cy="872" r="78" fill="#cfd8dc" stroke="#37474f" stroke-width="5"/>
+<circle cx="1345" cy="872" r="38" fill="#607d8b" stroke="#37474f" stroke-width="3"/>
+<text x="1345" y="992" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#212121">Loa có sẵn</text>
+<text x="1345" y="1022" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#212121">trên PB-503A</text>
+<path d="M1086,915 C1150,915 1160,845 1220,845" fill="none" stroke="#c62828" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1086,965 C1150,965 1160,905 1220,905" fill="none" stroke="#263238" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1220" cy="845" r="10" fill="#c62828" stroke="#ffffff" stroke-width="3"/>
+<circle cx="1220" cy="905" r="10" fill="#263238" stroke="#ffffff" stroke-width="3"/>
+<rect x="1120" y="1085" width="355" height="150" rx="14" fill="#fafafa" stroke="#546e7a" stroke-width="3"/>
+<text x="1297" y="1115" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#212121">Ray nguồn trên PB-503A</text>
+<path d="M1140,1148 L1380,1148" fill="none" stroke="#c2185b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1400" y="1156" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#c2185b">+5V</text>
+<path d="M1140,1192 L1380,1192" fill="none" stroke="#212121" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1400" y="1200" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">GND</text>
+<text x="1297" y="1224" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#d32f2f">KHÔNG dùng ray +V / −V</text>
+<circle cx="470" cy="240" r="13" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
+<text x="502" y="247" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA6 3V3</text>
+<circle cx="470" cy="300" r="13" fill="#212121" stroke="#ffffff" stroke-width="3"/>
+<text x="502" y="307" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA5 GND</text>
+<circle cx="470" cy="360" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="502" y="367" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA4</text>
+<circle cx="470" cy="420" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="502" y="427" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA3</text>
+<circle cx="470" cy="480" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="502" y="487" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA2</text>
+<circle cx="470" cy="540" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="502" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#ffffff">JA1</text>
+<circle cx="740" cy="240" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="247" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB1</text>
+<circle cx="740" cy="300" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="307" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB2</text>
+<circle cx="740" cy="360" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="367" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB3</text>
+<circle cx="740" cy="420" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="427" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB4</text>
+<circle cx="740" cy="480" r="13" fill="#212121" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="487" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB5 GND</text>
+<circle cx="740" cy="540" r="13" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JB6 3V3</text>
+<circle cx="740" cy="760" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="767" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC1</text>
+<circle cx="740" cy="820" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="827" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC2</text>
+<circle cx="740" cy="880" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="887" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC3</text>
+<circle cx="740" cy="940" r="13" fill="#f6d743" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="947" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC4</text>
+<circle cx="740" cy="1000" r="13" fill="#212121" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="1007" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC5 GND</text>
+<circle cx="740" cy="1060" r="13" fill="#d32f2f" stroke="#ffffff" stroke-width="3"/>
+<text x="708" y="1067" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end" fill="#ffffff">JC6 3V3</text>
+<text x="30" y="660" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#212121">Màu trong hình:</text>
+<path d="M35,693 L90,693" fill="none" stroke="#d32f2f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="700" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">3,3 V (từ Basys 3)</text>
+<path d="M35,731 L90,731" fill="none" stroke="#c2185b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="738" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">5 V (từ PB-503A)</text>
+<path d="M35,769 L90,769" fill="none" stroke="#212121" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="776" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">GND (0 V)</text>
+<path d="M35,807 L90,807" fill="none" stroke="#ef6c00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="814" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">tín hiệu</text>
+<path d="M35,845 L90,845" fill="none" stroke="#1565c0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="852" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">tín hiệu</text>
+<path d="M35,883 L90,883" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="105" y="890" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">tín hiệu</text>
+<text x="30" y="945" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#555555">Dây của bạn màu gì cũng được.</text>
+<rect x="25" y="975" width="395" height="305" rx="12" fill="#ffebee" stroke="#d32f2f" stroke-width="4"/>
+<text x="45" y="1012" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#d32f2f">⚠ CHẠM 5 V LÀ CHÁY BOARD</text>
+<text x="45" y="1048" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#212121">5 V chỉ được tới 3 chỗ:</text>
+<text x="45" y="1076" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#212121">• HV của mạch chuyển mức</text>
+<text x="45" y="1103" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#212121">• VCC của LCD</text>
+<text x="45" y="1130" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#212121">• Vin của MAX98357A</text>
+<text x="45" y="1170" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#d32f2f">✖ Không để 5 V chạm chân Basys 3.</text>
+<text x="45" y="1200" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#d32f2f">✖ Không để +5V chạm GND.</text>
+<text x="45" y="1230" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#d32f2f">✖ Không cắm nhầm phía LV / HV.</text>
+<text x="45" y="1260" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#2e7d32">✔ Đi dây khi đã TẮT hết nguồn.</text>
 </svg>

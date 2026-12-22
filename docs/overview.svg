@@ -33,6 +33,7 @@
 <rect x="60" y="400" width="320" height="120" rx="16" fill="#f3e5f5" stroke="#37474f" stroke-width="3"/>
 <text x="220.0" y="440" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#212121">LCD1602</text>
 <text x="220.0" y="474" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#444444">hiện bản dịch</text>
+<text x="220.0" y="504" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#444444">(qua mạch chuyển mức)</text>
 <rect x="470" y="400" width="320" height="120" rx="16" fill="#f3e5f5" stroke="#37474f" stroke-width="3"/>
 <text x="630.0" y="440" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#212121">MAX98357A + loa</text>
 <text x="630.0" y="474" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#444444">đọc bản dịch</text>

@@ -60,10 +60,10 @@ Máy tính đảm nhận các khâu nặng về tính toán và cần dữ liệ
 | Micro **INMP441** | 1 | Phải hàn hàng chân |
 | Mạch khuếch đại **MAX98357A** | 1 | Phải hàn hàng chân và cọc vít loa |
 | Màn hình **LCD1602 đã hàn sẵn I2C** | 1 | 4 chân: GND, VCC, SDA, SCL |
-| **Loa 4–8 Ω** | 1 | Không có trong bảng mua sắm, mạch khuếch đại không kèm loa |
-| Dây cắm **đực–cái** | 15 | Không có trong bảng mua sắm. Đầu đực cắm vào Basys 3 |
-
-> Mạch chuyển mức 3,3/5 V trong bảng mua sắm **không cần dùng**, vì mọi thứ đều chạy 3,3 V.
+| **Mạch chuyển mức 3,3/5 V** 4 kênh | 1 | Bắt buộc, đứng giữa Basys 3 và LCD |
+| Bộ trainer **PB-503A** | 1 | Không có trong bảng mua sắm. Dùng breadboard, ray **+5V**, ray **GND** và loa có sẵn |
+| Dây cắm **đực–cái** | 10 | Không có trong bảng mua sắm. 6 cho mic, 4 cho LCD |
+| Dây cắm **đực–đực** | 14 | Không có trong bảng mua sắm. Nối tới breadboard, ray nguồn và loa |
 
 ### Máy tính
 
@@ -119,35 +119,73 @@ Nếu có Git: `git clone <địa-chỉ-repo-này>`. Nếu không, bấm **Code 
 
 ## 3. Đi dây phần cứng
 
-> ⚠️ **Rút cáp USB khỏi Basys 3 trước khi đấu dây.**
+> 🛑 **Mạch này có nguồn 5 V. Chân Basys 3 chỉ chịu 3,3 V: để 5 V chạm vào là có thể cháy board.** Đọc hết mục 3.1 trước khi cắm dây đầu tiên.
 
-Chỉ có **15 dây**, cắm thẳng từ mô-đun vào board. Không cần breadboard hay nguồn ngoài.
+### 3.1. Cảnh báo chạm chập
+
+| Nếu | Hậu quả | Cách tránh |
+|---|---|---|
+| 5 V chạm vào bất kỳ lỗ nào của JA, JB, JC | Cháy chân FPGA, có thể hỏng cả board | Không có dây nào đi từ ray +5V về Basys 3 |
+| SCL, SDA của LCD cắm thẳng vào JB | 5 V đi vào chân FPGA | Luôn đi qua mạch chuyển mức |
+| Cắm ngược phía **LV** và **HV** của mạch chuyển mức | 5 V đi vào chân FPGA | LV (3,3 V) quay về Basys 3, HV (5 V) quay về LCD. Đọc chữ in trên mạch |
+| Ray +5V chạm ray GND (dây hở, chân linh kiện chạm nhau) | Chập nguồn, nóng dây | Tắt PB-503A ngay, gỡ chỗ chạm |
+| Cắm nhầm ray **+V** hoặc **−V** (tới 15 V) | Cháy LCD, mạch khuếch đại, mạch chuyển mức | Chỉ dùng ray **+5V** và **GND** |
+| Dây loa chạm GND, chạm +5V hoặc chạm nhau | Hỏng mạch khuếch đại | Hai dây loa chỉ đi từ cọc vít tới hai đầu loa |
+
+- **Cắm và rút dây khi đã rút USB và tắt PB-503A.**
+- Không để mặt dưới các mô-đun chạm vào kim loại, đoạn dây thừa hay chân linh kiện.
+- Thấy chip nóng, có mùi khét hoặc đèn nguồn tắt: **tắt PB-503A và rút USB ngay**.
+
+### 3.2. Sơ đồ toàn bộ
 
 ![Sơ đồ đi dây toàn bộ](docs/wiring.svg)
 
-### 3.1. Tìm đúng lỗ trên JA, JB, JC
+### 3.3. Tìm đúng lỗ trên JA, JB, JC
 
 Mỗi cổng có 12 lỗ, **chỉ dùng hàng trên (chân 1–6)**. Nhìn thẳng vào lỗ cắm, chân 1 ở **bên phải**, còn **GND (5)** và **3V3 (6)** ở bên trái.
 
 ![Cách đọc cổng Pmod](docs/pmod-guide.svg)
 
-### 3.2. Bảng nối dây
+### 3.4. Bảng nối dây
 
-Nối theo **tên chân in trên mô-đun**.
+Nối theo **tên chân in trên mô-đun**. Cắm mạch chuyển mức và mạch khuếch đại lên breadboard của PB-503A.
 
-| Lỗ trên board | Mic INMP441 → **JA** | LCD → **JB** | MAX98357A → **JC** |
+**Từ Basys 3** (chỉ có 3,3 V, tín hiệu và GND):
+
+| Lỗ trên board | Mic INMP441 → **JA** | Mạch chuyển mức → **JB** | MAX98357A → **JC** |
 |---|---|---|---|
-| chân 1 | SCK | SCL | LRC |
-| chân 2 | WS | SDA | BCLK |
+| chân 1 | SCK | LV1 | LRC |
+| chân 2 | WS | LV2 | BCLK |
 | chân 3 | SD | | DIN |
 | chân 4 | L/R | | |
-| chân 5 (GND) | GND | GND | GND |
-| chân 6 (3V3) | VDD | VCC | Vin |
+| chân 5 (GND) | GND | GND (phía LV) | ray **GND** |
+| chân 6 (3V3) | VDD | LV | **để trống** |
 
-- Chân `GAIN` và `SD` của MAX98357A **để trống**.
-- Hai dây loa vặn vào **cọc vít** của mạch khuếch đại, **không nối dây nào xuống GND**.
+**Trên breadboard PB-503A** (phần 5 V):
 
-Cắm xong, kiểm tra lại GND và 3V3 rồi mới cắm USB. Nếu có chip nóng hoặc mùi khét, **rút điện ngay**.
+| Từ | Đến |
+|---|---|
+| Mạch chuyển mức **HV1** | LCD **SCL** |
+| Mạch chuyển mức **HV2** | LCD **SDA** |
+| Mạch chuyển mức **HV** | ray **+5V** |
+| Mạch chuyển mức **GND** (phía HV) | ray **GND** |
+| LCD **VCC** | ray **+5V** |
+| LCD **GND** | ray **GND** |
+| MAX98357A **Vin** | ray **+5V** |
+| MAX98357A **GND** | ray **GND** |
+| MAX98357A cọc vít **+** và **−** | hai đầu **loa của PB-503A** |
+
+Chân `GAIN` và `SD` của MAX98357A **để trống**.
+
+### 3.5. Kiểm tra trước khi cấp điện
+
+- [ ] Mọi dây ở Basys 3 cắm vào **hàng lỗ trên**, **JC6 để trống**.
+- [ ] Không có dây nào đi từ ray +5V về Basys 3.
+- [ ] Đo thông mạch khi đang tắt nguồn: ray +5V và ray GND **không** thông nhau; hai đầu loa **không** thông với GND.
+- [ ] **Đo trước khi nối SCL/SDA vào board:** rút hai đầu dây ở JB1 và JB2 ra, bật USB và PB-503A, đo hai đầu dây đó so với GND. Điện áp **không được quá 3,4 V**. Nếu đo được gần 5 V, tắt ngay và kiểm tra lại LV/HV.
+- [ ] Đạt rồi thì tắt nguồn, cắm lại JB1 và JB2.
+
+> ⚠️ Loa của PB-503A nhỏ (8 Ω, 0,25 W). Lần đầu hãy gạt **SW0, SW1 xuống**, rồi mới tăng dần.
 
 ---
 
@@ -278,14 +316,14 @@ Màn hình sẽ in cổng COM tìm được và chờ. Bây giờ **giữ BTNU t
 | `Target(s) ... may be locked by another hw_server` / `no active target` | Một chương trình khác đang giữ cổng JTAG, thường là một cửa sổ Vivado mở sẵn Hardware Manager. Đóng cửa sổ đó (hoặc chọn **Disconnect/Close Hardware Manager**) rồi chạy lại. Nếu vẫn lỗi, rút và cắm lại cáp USB |
 | `Basys 3 not found` / `Serial ports seen: none` | Board chưa cắm USB hoặc chưa bật nguồn. Cắm vào, bật công tắc, chạy lại. Nếu vẫn không thấy cổng COM, mở **Device Manager → Ports (COM & LPT)** xem có `USB Serial Port` hay không; nếu không, cài driver FTDI |
 | `PermissionError(13, 'Access is denied')` trên cổng COM | Một chương trình khác đang mở cổng. Đóng PuTTY, Serial Monitor, cửa sổ Python cũ rồi chạy lại. Nếu cần, rút USB và cắm lại |
-| LCD sáng nền nhưng không có chữ | Vặn **biến trở** (chiết áp) phía sau mô-đun LCD để chỉnh độ tương phản. Kiểm tra SCL/SDA không bị nhầm chỗ. LD2 phải sáng; nếu không sáng nghĩa là board không thấy LCD. Vặn hết biến trở mà chữ vẫn quá mờ thì LCD đó cần 5 V: hỏi người hướng dẫn, **đừng tự cắm VCC vào 5 V** (có thể hỏng board) |
-| LD2 không sáng | Chưa nối được với LCD. Kiểm tra dây SCL (JB1), SDA (JB2), GND (JB5), VCC (JB6) |
+| LCD sáng nền nhưng không có chữ | Vặn **biến trở** (chiết áp) phía sau mô-đun LCD để chỉnh độ tương phản. Kiểm tra SCL/SDA không bị nhầm chỗ. LD2 phải sáng; nếu không sáng nghĩa là board không thấy LCD. Đo ray +5V và chân VCC của LCD phải khoảng 5 V |
+| LD2 không sáng | Chưa nối được với LCD. Kiểm tra: JB1→LV1, JB2→LV2, JB6→LV, JB5→GND; HV1→SCL, HV2→SDA; HV và VCC vào ray +5V; GND nối chung; PB-503A đã bật |
 | Mức đèn LD8–15 không đổi khi nói | Kiểm tra 6 dây micro. Dây **L/R phải nối JA4**, VDD vào **JA6 (3V3)** chứ không phải 5 V |
 | Thu được nhưng LCD không hiện gì, chương trình báo lỗi nhận dạng | Máy chưa có Internet, hoặc câu nói quá ngắn/nhỏ. Nói rõ và gần micro hơn, nói ít nhất 1–2 giây |
 | Bản dịch **sai nghĩa** | Xem [mục 8](#8-giới-hạn-đã-biết) |
-| **Loa im** | Kiểm tra: (1) đã chạy `build.bat` rồi `program.bat` từ mã nguồn mới nhất; (2) LRC→JC1, BCLK→JC2, DIN→JC3, ở hàng lỗ trên; (3) Vin→JC6, GND→JC5; (4) chân `SD` của mô-đun để trống, không nối GND (nối GND là tắt loa); (5) thử `.\run.bat --say "Hello"` để loại trừ lỗi micro/dịch |
-| Loa chỉ kêu nhỏ | Gạt **SW0, SW1 lên**. Vẫn nhỏ thì nối chân `GAIN` của mạch khuếch đại xuống GND để tăng độ lợi |
-| Loa rè, vỡ tiếng | Hạ SW0/SW1, không dùng `--boost` lớn hơn 1, kiểm tra loa đúng 4–8 Ω |
+| **Loa im** | Kiểm tra: (1) đã chạy `build.bat` rồi `program.bat` từ mã nguồn mới nhất; (2) LRC→JC1, BCLK→JC2, DIN→JC3, ở hàng lỗ trên; (3) Vin vào ray +5V, GND của mạch và JC5 vào ray GND, PB-503A đã bật; (4) chân `SD` của mô-đun để trống, không nối GND (nối GND là tắt loa); (5) thử `.\run.bat --say "Hello"` để loại trừ lỗi micro/dịch |
+| Loa chỉ kêu nhỏ | Gạt **SW0, SW1 lên** từng nấc |
+| Loa rè, vỡ tiếng | Hạ SW0/SW1, không dùng `--boost` lớn hơn 1 (loa PB-503A chỉ 0,25 W) |
 | `ModuleNotFoundError` (thiếu thư viện) | Chưa chạy `install.bat`, hoặc đang chạy bằng Python khác. Dùng `run.bat` thay vì `python bridge.py` |
 | `py` không phải là lệnh | Python chưa cài hoặc chưa mở lại cửa sổ PowerShell sau khi cài |
 

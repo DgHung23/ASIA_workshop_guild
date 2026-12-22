@@ -21,7 +21,7 @@ set_property -dict { PACKAGE_PIN A14 IOSTANDARD LVCMOS33 PULLUP TRUE } [get_port
 set_property -dict { PACKAGE_PIN A16 IOSTANDARD LVCMOS33 PULLUP TRUE } [get_ports lcd_sda]
 
 ## MAX98357A amplifier (Pmod JC, top row), same pin order as the module header:
-## LRC = JC1, BCLK = JC2, DIN = JC3  (GND = JC5, Vin = JC6; GAIN and SD not connected)
+## LRC = JC1, BCLK = JC2, DIN = JC3  (JC5 = common GND, Vin = +5 V from the trainer, never from the board; GAIN and SD not connected)
 set_property -dict { PACKAGE_PIN K17 IOSTANDARD LVCMOS33 } [get_ports spk_lrc]
 set_property -dict { PACKAGE_PIN M18 IOSTANDARD LVCMOS33 } [get_ports spk_bclk]
 set_property -dict { PACKAGE_PIN N17 IOSTANDARD LVCMOS33 } [get_ports spk_din]
