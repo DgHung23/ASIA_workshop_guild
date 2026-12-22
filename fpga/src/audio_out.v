@@ -1,7 +1,8 @@
 `timescale 1ns / 1ps
 // Speaker path: 32 KB FIFO of unsigned 8-bit samples at 15944 Hz (about 2 s),
-// played as I2S (MAX98357A) and as PWM (RC filter + analog amplifier such as PAM8403).
-// The I2S clocks are the microphone's: BCLK = sck, LRC = ws.
+// played as I2S on a MAX98357A amplifier. The same sample goes to both channels, so the
+// amplifier plays it whatever its SD pin selects (left, right or the mix of the two).
+// The I2S clocks are the microphone's: BCLK = sck (64 per frame), LRC = ws.
 module audio_out (
     input  wire       clk,
     input  wire       rst,
@@ -12,7 +13,6 @@ module audio_out (
     input  wire       ws,
     input  wire [1:0] volume,    // 0 = 1/8 ... 3 = full
     output reg        i2s_din,
-    output reg        pwm,
     output reg        playing
 );
     reg [7:0]  mem [0:32767];
@@ -57,11 +57,5 @@ module audio_out (
                 end
             end
         end
-    end
-
-    reg [7:0] pcnt;
-    always @(posedge clk) begin
-        pcnt <= rst ? 8'd0 : pcnt + 8'd1;
-        pwm  <= pcnt < {~sample[15], sample[14:8]};
     end
 endmodule

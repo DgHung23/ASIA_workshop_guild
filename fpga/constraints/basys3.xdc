@@ -1,4 +1,4 @@
-## Basys 3 - VoiceBridge full (INMP441 on Pmod JA, LCD1602 I2C on Pmod JB)
+## Basys 3 - VoiceBridge full (INMP441 on Pmod JA, LCD1602 I2C on Pmod JB, MAX98357A on Pmod JC)
 set_property CFGBVS VCCO [current_design]
 set_property CONFIG_VOLTAGE 3.3 [current_design]
 
@@ -20,11 +20,13 @@ set_property -dict { PACKAGE_PIN G2  IOSTANDARD LVCMOS33 } [get_ports mic_lr]
 set_property -dict { PACKAGE_PIN A14 IOSTANDARD LVCMOS33 PULLUP TRUE } [get_ports lcd_scl]
 set_property -dict { PACKAGE_PIN A16 IOSTANDARD LVCMOS33 PULLUP TRUE } [get_ports lcd_sda]
 
-## Speaker (Pmod JC, top row) and volume switches SW0, SW1
-set_property -dict { PACKAGE_PIN K17 IOSTANDARD LVCMOS33 } [get_ports spk_pwm]
+## MAX98357A amplifier (Pmod JC, top row), same pin order as the module header:
+## LRC = JC1, BCLK = JC2, DIN = JC3  (GND = JC5, Vin = JC6; GAIN and SD not connected)
+set_property -dict { PACKAGE_PIN K17 IOSTANDARD LVCMOS33 } [get_ports spk_lrc]
 set_property -dict { PACKAGE_PIN M18 IOSTANDARD LVCMOS33 } [get_ports spk_bclk]
-set_property -dict { PACKAGE_PIN N17 IOSTANDARD LVCMOS33 } [get_ports spk_lrc]
-set_property -dict { PACKAGE_PIN P18 IOSTANDARD LVCMOS33 } [get_ports spk_din]
+set_property -dict { PACKAGE_PIN N17 IOSTANDARD LVCMOS33 } [get_ports spk_din]
+
+## Volume switches SW0, SW1
 set_property -dict { PACKAGE_PIN V17 IOSTANDARD LVCMOS33 } [get_ports {sw[0]}]
 set_property -dict { PACKAGE_PIN V16 IOSTANDARD LVCMOS33 } [get_ports {sw[1]}]
 

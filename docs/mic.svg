@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+<rect x="0" y="0" width="1200" height="640" fill="#ffffff"/>
+<text x="600.0" y="48" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">Micro INMP441 → cổng JA</text>
+<text x="600.0" y="84" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#555555">Mô-đun tròn, nhìn mặt có in tên chân. Mỗi lỗ ghi sẵn chỗ phải cắm tới trên Basys 3.</text>
+<circle cx="600" cy="350" r="200" fill="#1b1b1b" stroke="#b8860b" stroke-width="16"/>
+<circle cx="600" cy="320" r="17" fill="#9e9e9e" stroke="#e0e0e0" stroke-width="5"/>
+<text x="600" y="395" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">INMP441</text>
+<path d="M470,260 L280,260" fill="none" stroke="#757575" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="470" cy="260" r="20" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<text x="504" y="268" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">L/R</text>
+<rect x="70" y="226" width="210" height="68" rx="12" fill="#ffffff" stroke="#757575" stroke-width="4"/>
+<text x="175" y="260" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#757575">JA4</text>
+<text x="175" y="285" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">chân G2</text>
+<path d="M470,350 L280,350" fill="none" stroke="#1565c0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="470" cy="350" r="20" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<text x="504" y="358" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">WS</text>
+<rect x="70" y="316" width="210" height="68" rx="12" fill="#ffffff" stroke="#1565c0" stroke-width="4"/>
+<text x="175" y="350" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#1565c0">JA2</text>
+<text x="175" y="375" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">chân L2</text>
+<path d="M470,440 L280,440" fill="none" stroke="#ef6c00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="470" cy="440" r="20" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<text x="504" y="448" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">SCK</text>
+<rect x="70" y="406" width="210" height="68" rx="12" fill="#ffffff" stroke="#ef6c00" stroke-width="4"/>
+<text x="175" y="440" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#ef6c00">JA1</text>
+<text x="175" y="465" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">chân J1</text>
+<path d="M730,260 L920,260" fill="none" stroke="#212121" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="730" cy="260" r="20" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<text x="696" y="268" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#ffffff">GND</text>
+<rect x="920" y="226" width="210" height="68" rx="12" fill="#ffffff" stroke="#212121" stroke-width="4"/>
+<text x="1025" y="260" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#212121">JA5</text>
+<text x="1025" y="285" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">cổng JA, GND</text>
+<path d="M730,350 L920,350" fill="none" stroke="#d32f2f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="730" cy="350" r="20" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<text x="696" y="358" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#ffffff">VDD</text>
+<rect x="920" y="316" width="210" height="68" rx="12" fill="#ffffff" stroke="#d32f2f" stroke-width="4"/>
+<text x="1025" y="350" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#d32f2f">JA6</text>
+<text x="1025" y="375" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">cổng JA, 3V3</text>
+<path d="M730,440 L920,440" fill="none" stroke="#2e7d32" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="730" cy="440" r="20" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<text x="696" y="448" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#ffffff">SD</text>
+<rect x="920" y="406" width="210" height="68" rx="12" fill="#ffffff" stroke="#2e7d32" stroke-width="4"/>
+<text x="1025" y="440" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#2e7d32">JA3</text>
+<text x="1025" y="465" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">chân J2</text>
+<text x="600" y="605" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#d32f2f">Phải hàn hàng chân vào mô-đun trước. VDD cắm vào 3V3, không cắm 5 V.</text>
+</svg>

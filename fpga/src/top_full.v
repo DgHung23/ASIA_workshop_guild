@@ -7,6 +7,8 @@
 //   PC -> FPGA : up to 32 printable ASCII characters then '\n' (LCD text), or
 //                0x02 len_hi len_lo <len bytes> (speaker samples, unsigned 8-bit, 15944 Hz).
 //
+// Speaker: MAX98357A I2S amplifier on Pmod JC (JC1 LRC, JC2 BCLK, JC3 DIN).
+//
 // LEDs: 0 recording, 1 waiting for PC, 2 LCD found, 3 text received,
 //       4 speaker playing, 15..8 mic level.  Switches 1..0 set the speaker volume.
 module top_full #(
@@ -26,10 +28,9 @@ module top_full #(
     inout  wire        lcd_scl,
     inout  wire        lcd_sda,
     input  wire [1:0]  sw,
-    output wire        spk_bclk,
     output wire        spk_lrc,
+    output wire        spk_bclk,
     output wire        spk_din,
-    output wire        spk_pwm,
     output reg  [15:0] led
 );
     localparam integer BAUD = 1_000_000;
@@ -111,7 +112,7 @@ module top_full #(
     assign spk_lrc  = mic_ws;
     audio_out u_spk (.clk(clk), .rst(rst), .flush(flush), .wr(audio_wr), .wdata(audio_byte),
                      .sck(mic_sck), .ws(mic_ws), .volume(sw_s2), .i2s_din(spk_din),
-                     .pwm(spk_pwm), .playing(playing));
+                     .playing(playing));
 
     // ---------------- control ----------
     reg [1:0]   state;

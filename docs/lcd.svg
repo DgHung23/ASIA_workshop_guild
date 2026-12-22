@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 940" width="1200" height="940">
+<rect x="0" y="0" width="1200" height="940" fill="#ffffff"/>
+<text x="600.0" y="48" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">LCD1602 → cổng JB qua mạch chuyển mức 3,3 V / 5 V</text>
+<text x="600.0" y="84" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle" fill="#555555">Phía LV nói chuyện 3,3 V với Basys 3, phía HV nói chuyện 5 V với LCD</text>
+<text x="250" y="150" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#0d2b52">Từ Basys 3 (3,3 V)</text>
+<text x="960" y="150" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#c2185b">Ra LCD và nguồn (5 V)</text>
+<rect x="470" y="175" width="260" height="480" rx="16" fill="#1e40af" stroke="#0b1e5b" stroke-width="4"/>
+<text x="521" y="233" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">LV1</text>
+<path d="M495,225 L350,225" fill="none" stroke="#ef6c00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="495" cy="225" r="16" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<rect x="110" y="195" width="240" height="60" rx="12" fill="#ffffff" stroke="#ef6c00" stroke-width="4"/>
+<text x="230" y="225" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#ef6c00">JB1</text>
+<text x="230" y="248" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">SCL · chân A14</text>
+<text x="521" y="309" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">LV2</text>
+<path d="M495,301 L350,301" fill="none" stroke="#2e7d32" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="495" cy="301" r="16" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<rect x="110" y="271" width="240" height="60" rx="12" fill="#ffffff" stroke="#2e7d32" stroke-width="4"/>
+<text x="230" y="301" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#2e7d32">JB2</text>
+<text x="230" y="324" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">SDA · chân A16</text>
+<text x="521" y="385" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">LV</text>
+<path d="M495,377 L350,377" fill="none" stroke="#d32f2f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="495" cy="377" r="16" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<rect x="110" y="347" width="240" height="60" rx="12" fill="#ffffff" stroke="#d32f2f" stroke-width="4"/>
+<text x="230" y="377" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#d32f2f">JB6</text>
+<text x="230" y="400" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">3V3</text>
+<text x="521" y="461" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">GND</text>
+<path d="M495,453 L350,453" fill="none" stroke="#212121" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="495" cy="453" r="16" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<rect x="110" y="423" width="240" height="60" rx="12" fill="#ffffff" stroke="#212121" stroke-width="4"/>
+<text x="230" y="453" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#212121">JB5</text>
+<text x="230" y="476" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">GND</text>
+<text x="521" y="537" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">LV3</text>
+<circle cx="495" cy="529" r="10" fill="#ffffff" stroke="#757575" stroke-width="3"/>
+<text x="521" y="613" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#ffffff">LV4</text>
+<circle cx="495" cy="605" r="10" fill="#ffffff" stroke="#757575" stroke-width="3"/>
+<text x="679" y="233" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#ffffff">HV1</text>
+<path d="M705,225 L850,225" fill="none" stroke="#ef6c00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="705" cy="225" r="16" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<rect x="850" y="195" width="240" height="60" rx="12" fill="#ffffff" stroke="#ef6c00" stroke-width="4"/>
+<text x="970" y="234" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#ef6c00">LCD SCL</text>
+<text x="679" y="309" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#ffffff">HV2</text>
+<path d="M705,301 L850,301" fill="none" stroke="#2e7d32" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="705" cy="301" r="16" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<rect x="850" y="271" width="240" height="60" rx="12" fill="#ffffff" stroke="#2e7d32" stroke-width="4"/>
+<text x="970" y="310" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#2e7d32">LCD SDA</text>
+<text x="679" y="385" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#ffffff">HV</text>
+<path d="M705,377 L850,377" fill="none" stroke="#c2185b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="705" cy="377" r="16" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<rect x="850" y="347" width="240" height="60" rx="12" fill="#ffffff" stroke="#c2185b" stroke-width="4"/>
+<text x="970" y="377" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#c2185b">+5 V</text>
+<text x="970" y="400" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">và LCD VCC</text>
+<text x="679" y="461" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#ffffff">GND</text>
+<path d="M705,453 L850,453" fill="none" stroke="#212121" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="705" cy="453" r="16" fill="#d4af37" stroke="#ffffff" stroke-width="3"/>
+<rect x="850" y="423" width="240" height="60" rx="12" fill="#ffffff" stroke="#212121" stroke-width="4"/>
+<text x="970" y="453" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="middle" fill="#212121">LCD GND</text>
+<text x="970" y="476" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#555555">và GND nguồn 5 V</text>
+<text x="679" y="537" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#ffffff">HV3</text>
+<circle cx="705" cy="529" r="10" fill="#ffffff" stroke="#757575" stroke-width="3"/>
+<text x="679" y="613" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="end" fill="#ffffff">HV4</text>
+<circle cx="705" cy="605" r="10" fill="#ffffff" stroke="#757575" stroke-width="3"/>
+<text x="600" y="638" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#bbdefb">LV3, LV4, HV3, HV4 để trống</text>
+<rect x="60" y="700" width="530" height="200" rx="14" fill="#f1f8e9" stroke="#2e7d32" stroke-width="3"/>
+<text x="325" y="738" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#2e7d32">Không có nguồn 5 V?</text>
+<text x="85" y="775" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">Bỏ mạch chuyển mức, nối thẳng LCD:</text>
+<text x="85" y="808" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#212121">SCL → JB1</text>
+<text x="300" y="808" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#212121">SDA → JB2</text>
+<text x="85" y="841" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#212121">GND → JB5</text>
+<text x="300" y="841" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#212121">VCC → JB6 (3,3 V)</text>
+<text x="85" y="878" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#555555">Bản trước đã chạy tốt theo cách này.</text>
+<rect x="610" y="700" width="530" height="200" rx="14" fill="#ffebee" stroke="#d32f2f" stroke-width="3"/>
+<text x="875" y="738" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#d32f2f">⚠ Lỗi làm hỏng board</text>
+<text x="635" y="778" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">LCD cấp 5 V mà SCL/SDA cắm thẳng vào JB:</text>
+<text x="635" y="810" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#212121">5 V sẽ đi vào chân FPGA (chỉ chịu 3,3 V).</text>
+<text x="635" y="850" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#212121">Cấp 5 V thì BẮT BUỘC đi qua mạch chuyển mức.</text>
+</svg>

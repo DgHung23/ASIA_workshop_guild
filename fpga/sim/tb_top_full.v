@@ -3,7 +3,7 @@ module tb_top_full;
     reg clk = 0; always #5 clk = ~clk;
     reg btnC = 0, btnU = 0, RsRx = 1;
     wire RsTx, sck, ws, lr, scl, sda;
-    wire bclk, lrc, din, pwm;
+    wire bclk, lrc, din;
     wire [15:0] led;
     reg sd_drv = 1'bz;
     wire sd = sd_drv;
@@ -13,23 +13,41 @@ module tb_top_full;
         .clk(clk), .btnC(btnC), .btnU(btnU), .RsRx(RsRx), .RsTx(RsTx),
         .mic_sck(sck), .mic_ws(ws), .mic_lr(lr), .mic_sd(sd),
         .lcd_scl(scl), .lcd_sda(sda), .led(led), .sw(2'd3),
-        .spk_bclk(bclk), .spk_lrc(lrc), .spk_din(din), .spk_pwm(pwm));
+        .spk_lrc(lrc), .spk_bclk(bclk), .spk_din(din));
 
 
-    // ---- MAX98357A model: collect left-channel words that are not silence ----
-    reg lrc_p = 0; integer slot = 0, got_n = 0; reg [15:0] word; reg [7:0] got_a [0:1023];
+    // ---- MAX98357A model: collect the words that are not silence ----
+    // Also checks what the datasheet asks for: 64 BCLK per frame, LRC inside the 16 kHz
+    // range (15.2 to 16.8 kHz), and here the same word on both channels.
+    reg lrc_p = 0; integer slot = 0, got_n = 0; reg [15:0] word, left_word; reg [7:0] got_a [0:1023];
+    integer errors = 0, frames = 0, bclks = 0;
+    real t_frame = 0, period;
     always @(posedge bclk) begin
         if (lrc != lrc_p) slot = 0; else slot = slot + 1;
+        if (lrc_p && !lrc) begin                  // a new frame starts
+            period = $realtime - t_frame; t_frame = $realtime;
+            if (frames > 1 && (bclks != 64 || period < 59524 || period > 65789)) begin
+                errors = errors + 1;
+                if (errors < 10) $display("FAIL i2s clocks: %0d BCLK, frame %0.0f ns", bclks, period);
+            end
+            frames = frames + 1; bclks = 0;
+        end
+        bclks = bclks + 1;
         lrc_p = lrc;
-        if (!lrc && slot >= 1 && slot <= 16) word = {word[14:0], din};
-        if (!lrc && slot == 16 && word != 0) begin got_a[got_n] = {~word[15], word[14:8]}; got_n = got_n + 1; end
+        if (slot >= 1 && slot <= 16) word = {word[14:0], din};
+        if (slot == 16) begin
+            if (!lrc) begin
+                left_word = word;
+                if (word != 0) begin got_a[got_n] = {~word[15], word[14:8]}; got_n = got_n + 1; end
+            end else if (frames > 1 && word !== left_word) begin
+                errors = errors + 1;
+                if (errors < 10) $display("FAIL right channel %h, left %h", word, left_word);
+            end
+        end
     end
     function [7:0] pat(input integer k);   // never 0x80, which is silence
         pat = (k % 100) + 1;
     endfunction
-
-
-    integer errors = 0;
 
     // ---- INMP441 model: ramp with large steps so saturation is exercised ----
     reg signed [23:0] mic_word = 0;
@@ -102,8 +120,10 @@ module tb_top_full;
     integer nibbles = 0, addr_c = 0; reg half = 0;
     always @(negedge sda) if (scl === 1'b1) begin active = 1; nb = 0; byteno = 0; end
     always @(posedge sda) if (scl === 1'b1) active = 0;
-    always @(posedge scl) if (active && nb < 8) begin sh = {sh[6:0], sda === 1'b1}; end
-    always @(posedge scl) if (active) nb = nb + 1;
+    always @(posedge scl) if (active) begin       // one block: simulators order two differently
+        if (nb < 8) sh = {sh[6:0], sda === 1'b1};
+        nb = nb + 1;
+    end
     always @(negedge scl) if (active) begin
         if (nb == 8) begin
             if (byteno == 0) mine = (sh == {7'h3F, 1'b0});

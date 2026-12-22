@@ -8,7 +8,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 SAMPLE_RATE = 15944              # microphone and speaker rate of the FPGA design
 RECORDING_WAV = HERE / "recording.wav"
 SPEECH_WAV = HERE / "speech.wav"
-BOOST = 2.5                      # speaker loudness; above 1 clips the loudest peaks
+BOOST = 1.0                      # speaker loudness; the MAX98357A needs none, above 1 clips the peaks
 
 
 def normalize(samples):

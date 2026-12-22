@@ -4,6 +4,8 @@ Giữ nút **BTNU** trên board Basys 3, nói một câu tiếng Việt, rồi n
 
 ![Tổng quan](docs/overview.svg)
 
+> 📌 **Đây chỉ là giải pháp tham khảo.** Bản này vẫn còn một số khuyết điểm (xem [mục 8](#8-giới-hạn-đã-biết)). Mỗi nhóm cần **tự phát triển sản phẩm của mình**: cải tiến, thay đổi cách làm, không chỉ làm lại y nguyên.
+
 Tài liệu này viết cho người **chưa từng dùng FPGA**. Bạn chỉ cần làm lần lượt từ trên xuống dưới.
 
 ## Giới thiệu: dự án giải bài toán dịch như thế nào
@@ -21,21 +23,15 @@ Tài liệu này viết cho người **chưa từng dùng FPGA**. Bạn chỉ c�
 | 3. Nghe | **Máy tính** | Chuyển giọng nói thành chữ tiếng Việt bằng dịch vụ **Google Web Speech** |
 | 4. Dịch | **Máy tính** | Dịch chữ Việt sang chữ Anh bằng dịch vụ **MyMemory** (qua Internet) |
 | 5. Hiển thị | **Máy tính → FPGA → LCD** | Máy gửi câu tiếng Anh xuống board; FPGA điều khiển màn hình LCD1602 qua I2C và chia câu dài thành nhiều trang |
-| 6. Nói | **Máy tính → FPGA → loa** | Máy đọc câu tiếng Anh bằng giọng Windows, gửi từng mẫu âm thanh xuống board; FPGA lưu vào bộ đệm 32 KB và phát ra loa bằng tín hiệu PWM |
+| 6. Nói | **Máy tính → FPGA → loa** | Máy đọc câu tiếng Anh bằng giọng Windows, gửi từng mẫu âm thanh xuống board; FPGA lưu vào bộ đệm 32 KB và gửi sang mạch khuếch đại MAX98357A bằng I2S |
 
 Máy tính đảm nhận các khâu nặng về tính toán và cần dữ liệu ngôn ngữ (nhận dạng, dịch, đọc). FPGA đảm nhận các khâu cần đúng thời gian (thu mẫu, chạy LCD, phát mẫu ra loa). Hai bên nói chuyện với nhau bằng một giao thức nhỏ trên cổng USB (mô tả ở [mục 9](#9-dành-cho-người-muốn-sửa-code)).
 
-**Chất lượng dịch hiện nay ở mức nào.** Thiết bị chạy đúng từ đầu đến cuối, nhưng chất lượng bản dịch phụ thuộc hoàn toàn vào dịch vụ MyMemory và còn hạn chế:
-
-- Câu thông dụng thường ra đúng; một số câu ngắn hoặc mơ hồ bị dịch sai. Ví dụ đã gặp: "Hôm nay là thứ mấy" ra `- Four.`, "Thời tiết hôm nay thế nào" ra `Have you woken up long`. MyMemory là kho câu do cộng đồng đóng góp nên có cặp câu bị lưu sai, và lọc theo điểm chất lượng của nó **không** khắc phục được.
-- Nhận dạng giọng nói của Google đôi khi nghe sai từ, nhất là khi phòng ồn hoặc nói quá ngắn.
-- Cần Internet, và âm thanh được gửi lên Google.
-
-Phần dịch được tách riêng thành một file (`pc/translate.py`) có cơ chế "backend", nên có thể thay bằng dịch vụ hoặc mô hình tốt hơn mà không đụng tới phần cứng hay mạch FPGA. Các hướng có thể thử: mô hình dịch Việt–Anh chạy cục bộ (ví dụ VietAI `envit5-translation`, cần cài PyTorch và vài GB dung lượng), hoặc một API dịch thương mại. **Hai hướng này chưa được cài và chưa được thử trong repo này.**
+**Phần dịch có thể thay được.** Chất lượng nhận dạng và dịch phụ thuộc vào dịch vụ miễn phí đang dùng nên còn hạn chế. Phần dịch nằm riêng trong `pc/translate.py`, nhóm có thể đổi sang dịch vụ hoặc mô hình khác mà không phải đụng tới mạch FPGA.
 
 | Thư mục | Nội dung |
 |---|---|
-| [`fpga/`](fpga) | Mã nguồn Verilog **và file bitstream đã biên dịch sẵn** (`fpga/bitstream/voicebridge_full.bit`) để nạp vào Basys 3 |
+| [`fpga/`](fpga) | Mã nguồn Verilog, script biên dịch và nạp. File nạp `fpga/bitstream/voicebridge_full.bit` do `build.bat` tạo ra |
 | [`pc/`](pc) | Chương trình Python chạy trên máy tính Windows: nhận âm thanh, nhận dạng, dịch, đọc |
 | [`docs/`](docs) | Các hình minh hoạ trong hướng dẫn này |
 
@@ -55,27 +51,36 @@ Phần dịch được tách riêng thành một file (`pc/translate.py`) có c�
 
 ## 1. Danh sách thiết bị
 
-### Phần cứng
+### Phần cứng (cho một bộ)
+
+Theo danh sách vật tư của cuộc thi:
 
 | # | Thiết bị | Số lượng | Ghi chú |
 |---|---|---|---|
-| 1 | Board **Digilent Basys 3** (FPGA Artix-7 `xc7a35t`) | 1 | Kèm cáp micro-USB |
-| 2 | Micro **INMP441** (I2S, 6 chân) | 1 | Loại mô-đun đã hàn sẵn chân |
-| 3 | Màn hình **LCD1602 có mạch I2C** (4 chân: GND, VCC, SDA, SCL) | 1 | Địa chỉ I2C `0x27` hoặc `0x3F` đều được |
-| 4 | Loa **8 Ω** | 1 | Loa nhỏ (ví dụ PB-503A trên bộ trainer) |
-| 5 | Transistor **NPN 2N2222** (còn có tên P2N2222A, PN2222) | 1 | Không dùng L7805 (đó là IC ổn áp, không phải transistor) |
-| 6 | Điện trở **1.2 kΩ** (1k đến 1.5k đều được) | 1 | Nếu không chắc giá trị, đo bằng đồng hồ vạn năng |
-| 7 | Điện trở **100 Ω** | 1 | Có thể mắc thêm một con 100 Ω song song để loa to hơn |
-| 8 | Breadboard có nguồn **+5V và GND** | 1 | Tác giả dùng bộ trainer **PB-503A** |
-| 9 | Dây cắm **cái–cái** (female–female) | 10 | 6 dây cho mic, 4 dây cho LCD |
-| 10 | Dây cắm **đực–đực** (male–male) | 6 trở lên | Nối Basys 3 với breadboard, và đấu mạch loa |
+| 1 | Board **Digilent Basys 3** (FPGA Artix-7 `xc7a35t`) | 1 | |
+| 2 | Cáp **micro-USB** loại truyền được dữ liệu | 1 | Cáp chỉ sạc sẽ không dùng được |
+| 3 | Micro **INMP441** (I2S) | 1 | Mô-đun tròn, **phải hàn hàng chân** |
+| 4 | Mạch khuếch đại **MAX98357A** (I2S, Class D) | 1 | **Phải hàn hàng 7 chân và cọc vít loa** |
+| 5 | Màn hình **LCD1602** | 1 | Loại 3,3–5 V |
+| 6 | Mô-đun **I2C cho LCD1602** | 1 | Hàn vào sau lưng LCD. Địa chỉ `0x27` hoặc `0x3F` đều được |
+| 7 | **Mạch chuyển mức 3,3/5 V** 4 kênh | 1 | Dùng cho LCD khi cấp 5 V |
+
+### Cần thêm, chưa có trong bảng mua sắm
+
+| Thiết bị | Số lượng | Ghi chú |
+|---|---|---|
+| **Loa 4–8 Ω** | 1 | **Bắt buộc**, mạch khuếch đại không kèm loa |
+| Dây cắm **đực–cái** | 15 | 6 cho mic, 5 cho mạch loa, 4 cho LCD. Cổng Pmod của Basys 3 là **lỗ cắm** nên đầu phía board phải là đầu đực |
+| Dây cắm **đực–đực** | 6 | Chỉ khi dùng mạch chuyển mức |
+| Nguồn **+5 V** và breadboard | 1 | Chỉ khi dùng mạch chuyển mức, ví dụ bộ trainer **PB-503A** |
+| Mỏ hàn, thiếc | 1 | Để hàn chân các mô-đun |
 
 ### Máy tính
 
 - Windows 10 hoặc 11, có Internet (cần cho nhận dạng giọng nói và dịch).
 - Một cổng USB trống.
 
-> **Không cần** mua thêm bộ khuếch đại âm thanh. Mạch loa dùng transistor ở trên là đủ, tuy tiếng sẽ khá nhỏ (xem mục [loa nhỏ](#7-xử-lý-lỗi-thường-gặp)).
+> **Không còn cần** transistor, điện trở và mạch loa tự cắm của bản trước. Mạch MAX98357A thay toàn bộ phần đó.
 
 ---
 
@@ -126,24 +131,29 @@ Nếu có Git: `git clone <địa-chỉ-repo-này>`. Nếu không, bấm **Code 
 
 ## 3. Đi dây phần cứng
 
-> ⚠️ **Rút cáp USB khỏi Basys 3 và tắt nguồn breadboard trước khi đấu dây.** Chỉ cấp điện khi đã kiểm tra xong.
+> ⚠️ **Rút cáp USB khỏi Basys 3 và tắt nguồn 5 V trước khi đấu dây.** Chỉ cấp điện khi đã kiểm tra xong.
 
-### 3.1. Cách đọc cổng Pmod của Basys 3
+![Sơ đồ đi dây toàn bộ](docs/wiring.svg)
 
-Basys 3 có 4 cổng Pmod; dự án dùng **JA, JB, JC**. Mỗi cổng có **hai dãy 6 chân**.
+### 3.1. Cách đọc cổng Pmod (JA, JB, JC) trên Basys 3
 
-- **Chỉ dùng dãy xa mép board nhất (dãy trên)**, các chân đánh số 1–6. Dãy dưới là chân khác, không dùng.
-- Cạnh mỗi cổng có in sẵn **số 1, GND và 3V3** để đối chiếu. Chân 5 là **GND**, chân 6 là **3V3** (3,3 V).
-- Đặt board sao cho **công tắc gạt quay về phía bạn, cổng USB ở phía xa**. Khi đó **JA nằm ở cạnh trái**, **JB và JC nằm ở cạnh phải**.
-- ⚠️ Chân Pmod chỉ chịu **3,3 V**. **Không bao giờ** đưa +5 V vào bất kỳ chân nào của Basys 3.
+Mỗi cổng có **12 lỗ xếp thành 2 hàng**. Dự án chỉ dùng **hàng trên, chân 1 đến 6**.
 
-![Sơ đồ đi dây](docs/wiring.svg)
+![Cách đọc cổng Pmod](docs/pmod-guide.svg)
 
-### 3.2. Bảng nối dây
+Ba điều cần nhớ:
 
-**Micro INMP441 → cổng JA**
+1. **Hàng trên** (xa mặt board hơn) là chân 1–6. **Hàng dưới** (sát mặt board) là chân 7–12, **không dùng**.
+2. Nhìn thẳng vào lỗ cắm, **chân 1 nằm ở góc trên bên phải**. Hai chân tận cùng bên trái là **5 = GND** và **6 = 3V3**.
+3. Nhìn từ trên xuống, chiều đếm ở hai cạnh board **ngược nhau**: cổng **JA** có chân 1 ở đầu **gần công tắc gạt**, còn **JB, JC** có chân 1 ở đầu **gần cổng USB**. Trên board có in số `1`, `GND`, `3V3` cạnh mỗi cổng để đối chiếu.
 
-| Chân trên mic | Nối vào | Chân trên board |
+> ⚠️ Chân Pmod chỉ chịu **3,3 V**. **Không bao giờ** đưa 5 V vào bất kỳ chân nào của Basys 3.
+
+### 3.2. Micro INMP441 → cổng JA
+
+![Nối micro](docs/mic.svg)
+
+| Chân trên mic | Nối vào | Chân FPGA |
 |---|---|---|
 | SCK | JA1 | J1 |
 | WS | JA2 | L2 |
@@ -152,63 +162,69 @@ Basys 3 có 4 cổng Pmod; dự án dùng **JA, JB, JC**. Mỗi cổng có **hai
 | GND | JA5 | GND |
 | VDD | JA6 | 3V3 |
 
-**LCD1602 + I2C → cổng JB** (LCD chạy 3,3 V; đã thử, hoạt động tốt)
+### 3.3. Loa: MAX98357A → cổng JC
 
-| Chân trên LCD | Nối vào | Chân trên board |
+Thứ tự chân trên mô-đun khớp với thứ tự lỗ trên JC, nên 5 dây chạy song song, không chéo nhau.
+
+![Nối mạch loa](docs/speaker.svg)
+
+| Chân trên MAX98357A | Nối vào | Chân FPGA |
 |---|---|---|
-| SCL | JB1 | A14 |
-| SDA | JB2 | A16 |
-| GND | JB5 | GND |
-| VCC | JB6 | 3V3 |
+| LRC | JC1 | K17 |
+| BCLK | JC2 | M18 |
+| DIN | JC3 | N17 |
+| GAIN | **để trống** | |
+| SD | **để trống** | |
+| GND | JC5 | GND |
+| Vin | JC6 | 3V3 |
 
-Chân trên mô-đun LCD của bạn có thể nằm theo thứ tự khác với bảng. Hãy nối theo **tên chân in trên mô-đun**, không theo thứ tự.
+Hai dây loa vặn vào **cọc vít** của mô-đun. **Không nối dây loa nào vào GND.** Nếu dùng loa gắn sẵn trên bộ trainer, hãy đo thông mạch trước để chắc rằng không cực nào đã nối sẵn với GND.
 
-**Loa → cổng JC, qua mạch transistor** (chi tiết ở mục 3.3)
+> **Muốn to hơn:** chuyển dây `Vin` từ JC6 sang nguồn **+5 V ngoài** (vẫn giữ dây GND ở JC5, và nối GND của nguồn 5 V chung với nó). Hoặc nối chân `GAIN` xuống GND để tăng độ lợi từ 9 dB lên 12 dB. To quá thì tiếng sẽ rè.
 
-| Từ | Đến |
-|---|---|
-| JC1 | điện trở 1.2 kΩ, đầu kia vào chân **B** của 2N2222 |
-| JC5 (GND) | ray **GND** của breadboard |
-| JC6 (3V3) | **để trống** |
+### 3.4. LCD1602 → cổng JB
 
-### 3.3. Mạch loa trên breadboard
+![Nối LCD](docs/lcd.svg)
 
-Basys 3 chỉ cấp được dòng rất nhỏ, không đủ kéo loa. Vì vậy chân **JC1** chỉ điều khiển một transistor, còn loa lấy điện từ nguồn **+5 V của breadboard**.
+**Cách 1: LCD chạy 5 V, qua mạch chuyển mức** (chữ rõ hơn). Cắm mạch chuyển mức lên breadboard.
 
-![Mạch loa](docs/speaker-circuit.svg)
+| Từ | Đến | Loại dây |
+|---|---|---|
+| JB1 (A14) | LV1 | đực–đực |
+| JB2 (A16) | LV2 | đực–đực |
+| JB6 (3V3) | LV | đực–đực |
+| JB5 (GND) | GND phía LV | đực–đực |
+| HV1 | LCD **SCL** | đực–cái |
+| HV2 | LCD **SDA** | đực–cái |
+| Ray +5 V | HV | đực–đực |
+| Ray +5 V | LCD **VCC** | đực–cái |
+| Ray GND | GND phía HV | đực–đực |
+| Ray GND | LCD **GND** | đực–cái |
 
-Các bước, làm theo hình B:
+> Trên PB-503A, dùng đúng ray **+5V** và **GND**, **không** dùng `+V` / `−V` (hai ray này chỉnh được tới 15 V).
 
-1. Trên breadboard, **các lỗ trong cùng một cột dọc (5 lỗ) được nối với nhau**. Chân nào cùng cột thì thông nhau. Với bộ PB-503A, hãy kiểm tra hướng này trên board của bạn bằng đồng hồ vạn năng chế độ thông mạch nếu chưa chắc.
-2. Cắm transistor 2N2222 sao cho **ba chân nằm ở ba cột khác nhau** (hình vẽ: cột 1, 2, 3).
-3. Xác định chân của 2N2222. **Thứ tự chân tuỳ hãng sản xuất**: nhiều loại, nhìn mặt phẳng hướng về phía bạn, là **E – B – C** từ trái sang phải; loại P2N2222A thì ngược lại là C – B – E. Nếu loa không kêu, tắt nguồn rồi **đổi chỗ chân E và C** (đổi hai chân này không làm hỏng mạch).
-4. Nối **E (emitter)** vào ray **GND** của breadboard.
-5. Nối điện trở **1.2 kΩ** từ cột của chân **B** sang một cột trống, rồi nối cột trống đó với **JC1** của Basys 3 bằng một dây.
-6. Nối chân **C (collector)** vào **một cực của loa** (cực 1).
-7. Nối **cực còn lại của loa** (cực 2) qua điện trở **100 Ω** vào ray **+5 V** của breadboard.
-8. Nối ray **GND** của breadboard với chân **JC5** của Basys 3 (để hai bên cùng mức 0 V). **Bước này bắt buộc.**
-9. **Không cần diode.** Nếu bạn đã lỡ cắm một sợi dây hoặc diode nối +5 V với chân C, hãy **gỡ ra ngay**: dây đó làm chập +5 V xuống transistor.
+**Cách 2: không có nguồn 5 V.** Bỏ mạch chuyển mức, nối thẳng 4 dây đực–cái: SCL → JB1, SDA → JB2, GND → JB5, VCC → JB6. Bản trước của dự án đã chạy tốt theo cách này.
 
-> Bộ trainer PB-503A có nhiều ray ở phía trên: **+5V**, **+V**, **−V** (điều chỉnh tới 15 V) và **GND**. Hãy chắc chắn dây GND cắm vào ray **GND**, dây 100 Ω đi vào ray **+5V**, và **không cắm vào +V / −V**.
+Hãy nối theo **tên chân in trên mô-đun**, không theo vị trí trong hình.
 
-### 3.4. Kiểm tra trước khi cấp điện
+### 3.5. Kiểm tra trước khi cấp điện
 
-Đánh dấu từng mục:
+- [ ] Mọi dây ở Basys 3 đều cắm vào **hàng lỗ trên**.
+- [ ] Mic: VDD vào **JA6 (3V3)**, GND vào **JA5**.
+- [ ] Mạch loa: LRC→JC1, BCLK→JC2, DIN→JC3, GND→JC5, Vin→JC6. JC4 để trống.
+- [ ] Hai dây loa chỉ nằm ở cọc vít.
+- [ ] LCD cấp 5 V thì SCL/SDA **đi qua mạch chuyển mức**, không cắm thẳng vào JB.
+- [ ] Không có dây 5 V nào chạm vào chân của Basys 3.
 
-- [ ] Dây mic: 6 dây vào đúng JA1–JA6, dây đỏ VDD vào **JA6 (3V3)**, dây đen GND vào **JA5 (GND)**.
-- [ ] Dây LCD: SCL→JB1, SDA→JB2, GND→JB5, VCC→JB6.
-- [ ] Chỉ dùng **dãy chân trên** của mỗi cổng Pmod.
-- [ ] **JC6 để trống**. Không có dây +5 V nào chạm vào chân của Basys 3.
-- [ ] Ray GND của breadboard đã nối với JC5.
-- [ ] Điện trở loa 100 Ω nối vào +5 V, **không phải** vào +V hay −V.
-
-Khi xong, cắm cáp USB vào Basys 3 và bật nguồn breadboard. Nếu thấy chip nóng, có mùi khét hoặc đèn nguồn tắt, **rút điện ngay** và kiểm tra lại dây.
+Khi xong, cắm cáp USB vào Basys 3 rồi bật nguồn 5 V. Nếu thấy chip nóng, có mùi khét hoặc đèn nguồn tắt, **rút điện ngay** và kiểm tra lại dây.
 
 ---
 
 ## 4. Nạp chương trình vào Basys 3
 
-File bitstream đã biên dịch sẵn nằm ở **`fpga/bitstream/voicebridge_full.bit`**, nên bạn **không cần** tự biên dịch. Bitstream **mất khi tắt điện board**, vì vậy mỗi lần cắm lại USB bạn cần nạp lại.
+File bitstream nằm ở **`fpga/bitstream/voicebridge_full.bit`**. Nếu thư mục đã có file này thì nạp luôn. **Nếu chưa có** (hoặc bạn vừa sửa code), hãy biên dịch trước bằng `fpga\build.bat` (xem cuối mục này). Bitstream **mất khi tắt điện board**, vì vậy mỗi lần cắm lại USB bạn cần nạp lại.
+
+> ⚠️ **Đừng dùng file `.bit` của bản mạch transistor** cho cách đi dây mới: chân loa đã đổi nên loa sẽ im. Phải biên dịch lại.
 
 ### Chuẩn bị
 
@@ -242,9 +258,9 @@ Kết quả mong đợi: có dòng `SUCCESS: programmed ...` rồi `[OK] Xong.` 
 
 > Nếu không thấy `xc7a35t_0`: xem phần [xử lý lỗi](#7-xử-lý-lỗi-thường-gặp).
 
-### (Tuỳ chọn) Tự biên dịch lại từ mã nguồn
+### Biên dịch từ mã nguồn
 
-Chỉ cần khi bạn sửa file trong `fpga/src/`. Mất khoảng vài phút:
+Cần khi chưa có file `.bit`, hoặc sau khi sửa file trong `fpga/src/` hay `fpga/constraints/`. Mất khoảng vài phút:
 
 ```powershell
 cd fpga
@@ -290,7 +306,7 @@ Màn hình sẽ in cổng COM tìm được và chờ. Bây giờ **giữ BTNU t
 |---|---|
 | `.\run.bat --say "Hello world"` | Thử loa: đọc câu tiếng Anh này ra loa, không cần micro |
 | `.\run.bat --mute` | Chỉ hiện chữ lên LCD, không phát ra loa |
-| `.\run.bat --boost 4` | Tăng độ lớn tiếng (từ 1 đến 5, mặc định 2.5). Số quá cao có thể bị rè |
+| `.\run.bat --boost 4` | Tăng độ lớn tiếng (từ 1 đến 5, mặc định 1). Trên 1 là cắt đỉnh sóng, số càng cao càng rè |
 | `.\run.bat --port COM5` | Chỉ định cổng COM nếu tự tìm không đúng |
 | `.\run.bat --wav duong_dan.wav` | Dịch một file WAV thay vì dùng board |
 | `.\run.bat --check` | Giống `check.bat` |
@@ -306,7 +322,7 @@ Màn hình sẽ in cổng COM tìm được và chờ. Bây giờ **giữ BTNU t
 | Giữ **BTNU** (nút trên) | Board thu âm từ micro |
 | Nhả **BTNU** | Gửi âm thanh về máy tính; sau vài giây LCD hiện câu tiếng Anh, loa đọc câu đó |
 | **BTNC** (nút giữa) | Đặt lại (reset) |
-| **SW0, SW1** | Âm lượng loa. Cả hai gạt xuống: nhỏ nhất. Cả hai gạt lên: to nhất |
+| **SW0, SW1** | Âm lượng loa. Cả hai gạt xuống: nhỏ nhất. Cả hai gạt lên: to nhất (nếu rè thì hạ bớt một nấc) |
 
 | Đèn | Ý nghĩa |
 |---|---|
@@ -330,12 +346,13 @@ Màn hình sẽ in cổng COM tìm được và chờ. Bây giờ **giữ BTNU t
 | `Basys 3 not found` / `Serial ports seen: none` | Board chưa cắm USB hoặc chưa bật nguồn. Cắm vào, bật công tắc, chạy lại. Nếu vẫn không thấy cổng COM, mở **Device Manager → Ports (COM & LPT)** xem có `USB Serial Port` hay không; nếu không, cài driver FTDI |
 | `PermissionError(13, 'Access is denied')` trên cổng COM | Một chương trình khác đang mở cổng. Đóng PuTTY, Serial Monitor, cửa sổ Python cũ rồi chạy lại. Nếu cần, rút USB và cắm lại |
 | LCD sáng nền nhưng không có chữ | Vặn **biến trở** (chiết áp) phía sau mô-đun LCD để chỉnh độ tương phản. Kiểm tra SCL/SDA không bị nhầm chỗ. LD2 phải sáng; nếu không sáng nghĩa là board không thấy LCD |
-| LD2 không sáng | Chưa nối được với LCD. Kiểm tra dây SCL (JB1), SDA (JB2), GND (JB5), VCC (JB6) |
+| LD2 không sáng | Chưa nối được với LCD. Kiểm tra theo mục 3.4. Nếu dùng mạch chuyển mức: LV có 3V3, HV có 5 V, GND nối chung, SCL/SDA không tráo nhau |
 | Mức đèn LD8–15 không đổi khi nói | Kiểm tra 6 dây micro. Dây **L/R phải nối JA4**, VDD vào **JA6 (3V3)** chứ không phải 5 V |
 | Thu được nhưng LCD không hiện gì, chương trình báo lỗi nhận dạng | Máy chưa có Internet, hoặc câu nói quá ngắn/nhỏ. Nói rõ và gần micro hơn, nói ít nhất 1–2 giây |
 | Bản dịch **sai nghĩa** | Xem [mục 8](#8-giới-hạn-đã-biết) |
-| **Loa im** | Kiểm tra: (1) ray GND của breadboard đã nối JC5; (2) đổi chỗ chân E và C của transistor; (3) điện trở loa 100 Ω nối đúng ray **+5V**; (4) thử `.\run.bat --say "Hello"` để loại trừ lỗi micro/dịch |
-| Loa chỉ kêu nhỏ | Gạt **SW0, SW1 lên**, chạy `.\run.bat --boost 4`, mắc thêm một điện trở 100 Ω **song song** với con 100 Ω hiện có (còn 50 Ω, dòng lớn hơn). Muốn to rõ hẳn thì dùng mô-đun khuếch đại như PAM8403 |
+| **Loa im** | Kiểm tra: (1) đã nạp bitstream **mới** (bản MAX98357A); (2) LRC→JC1, BCLK→JC2, DIN→JC3, ở hàng lỗ trên; (3) Vin→JC6, GND→JC5; (4) chân `SD` của mô-đun để trống, không nối GND (nối GND là tắt loa); (5) thử `.\run.bat --say "Hello"` để loại trừ lỗi micro/dịch |
+| Loa chỉ kêu nhỏ | Gạt **SW0, SW1 lên**. Vẫn nhỏ thì cấp `Vin` bằng +5 V ngoài hoặc nối `GAIN` xuống GND (xem mục 3.3) |
+| Loa rè, vỡ tiếng | Hạ SW0/SW1, không dùng `--boost` lớn hơn 1, kiểm tra loa đúng 4–8 Ω |
 | `ModuleNotFoundError` (thiếu thư viện) | Chưa chạy `install.bat`, hoặc đang chạy bằng Python khác. Dùng `run.bat` thay vì `python bridge.py` |
 | `py` không phải là lệnh | Python chưa cài hoặc chưa mở lại cửa sổ PowerShell sau khi cài |
 
@@ -343,13 +360,16 @@ Màn hình sẽ in cổng COM tìm được và chờ. Bây giờ **giữ BTNU t
 
 ## 8. Giới hạn đã biết
 
-- **Cần Internet.** Âm thanh bạn nói được gửi lên **Google (Web Speech)** để chuyển thành chữ. Câu chữ được gửi lên **MyMemory** để dịch. Đừng dùng khi nói thông tin nhạy cảm.
-- **Bản dịch đôi khi sai.** MyMemory là kho "bộ nhớ dịch" do cộng đồng đóng góp, một số cặp câu bị lưu sai (ví dụ "Hôm nay là thứ mấy" có thể ra `- Four.`). Đây là lỗi của dịch vụ, không phải của board. Muốn chính xác hơn cần thay bằng một mô hình dịch tốt hơn (xem mục 9).
-- MyMemory chỉ nhận câu tối đa **500 byte** và có hạn mức dùng miễn phí mỗi ngày. Đặt biến môi trường `MYMEMORY_EMAIL` bằng email của bạn sẽ tăng hạn mức.
-- Giọng đọc tiếng Anh dùng **giọng của Windows** (offline), âm thanh qua loa nhỏ sẽ không hay như giọng thật.
-- Mỗi lần mất điện board phải **nạp lại** bitstream.
-- LCD hiển thị tối đa 32 ký tự mỗi trang; câu dài được chia thành nhiều trang.
-- Dự án chỉ được thử trên Windows 11 với Vivado 2025.2 và Python 3.12.
+Đây là những chỗ các nhóm có thể cải tiến:
+
+- **Cần Internet.** Âm thanh được gửi lên Google, câu chữ được gửi lên MyMemory. Đừng nói thông tin nhạy cảm.
+- **Nhận dạng và dịch chưa chính xác**, nhất là câu ngắn hoặc khi phòng ồn. Dịch vụ miễn phí có giới hạn độ dài và số lượt mỗi ngày.
+- Mới dịch một chiều **Việt → Anh**.
+- Giọng đọc là giọng có sẵn của Windows.
+- Mỗi lần mất điện phải nạp lại bitstream.
+- LCD chỉ hiện 32 ký tự mỗi trang.
+- Mới thử trên Windows 11, Vivado 2025.2, Python 3.12.
+- Mạch loa MAX98357A mới được kiểm tra bằng **mô phỏng**, chưa thử trên phần cứng thật.
 
 ---
 
@@ -362,7 +382,7 @@ fpga/
   src/            top_full.v  i2s_mic.v  lcd_i2c.v  audio_out.v  uart_rx.v  uart_tx.v
   constraints/    basys3.xdc          (gán chân)
   sim/            tb_top_full.v  run_sim.bat   (mô phỏng toàn hệ thống)
-  bitstream/      voicebridge_full.bit         (đã biên dịch, dùng để nạp)
+  bitstream/      voicebridge_full.bit         (do build.bat tạo, dùng để nạp)
   build.bat  program.bat  find_vivado.bat  (+ build.tcl, program.tcl)
 pc/
   bridge.py       chương trình chính (giao thức, tìm cổng, vòng lặp)
@@ -370,7 +390,7 @@ pc/
   translate.py    các dịch vụ dịch (thêm dịch vụ mới ở đây)
   test_bridge.py  kiểm tra tự động không cần board
   install.bat  run.bat  check.bat  requirements.txt
-docs/             hình minh hoạ
+docs/             hình minh hoạ, bản PDF của hướng dẫn này
 ```
 
 ### Giao thức USB-UART (1.000.000 baud, 8N1)
@@ -396,4 +416,4 @@ Kết quả đúng là `ALL CHECKS PASSED`.
 
 ### Nguồn gốc
 
-Dự án bắt đầu từ bài lab VoiceBridge W2 và được mở rộng thành bản đầy đủ (mic I2S, LCD I2C, loa).
+Dự án bắt đầu từ bài lab VoiceBridge W2 và được mở rộng thành bản đầy đủ (mic I2S, LCD I2C, loa I2S qua MAX98357A).
