@@ -1,0 +1,36 @@
+# ---- Vivado / mô phỏng (sinh ra khi build, không đưa lên git) ----
+fpga/build/
+fpga/sim/work/
+fpga/.Xil/
+fpga/sim/.Xil/
+.Xil/
+xsim.dir/
+clockInfo.txt
+dfx_runtime.txt
+*.jou
+*.log
+*.backup.*
+*.wdb
+*.pb
+webtalk*
+
+# Bitstream đã biên dịch (fpga/bitstream/voicebridge_full.bit) PHẢI được đưa lên git,
+# để người mới nạp ngay mà không cần cài Vivado để build.
+# (Không ignore file *.bit)
+
+# ---- Python ----
+.venv/
+__pycache__/
+*.pyc
+
+# ---- Dữ liệu tạm sinh ra khi chạy ----
+*.wav
+.env
+
+# ---- Bản sao lưu cấu trúc thư mục cũ ----
+_old_backup/
+
+# ---- Tài liệu khoá học (có thể có bản quyền, tự quyết định có đưa lên không) ----
+VB26W2_Slide_S01.pptx
+VB26W2_Workbook_Labs.docx
+HUONG_DAN_VOICEBRIDGE_W2.md
