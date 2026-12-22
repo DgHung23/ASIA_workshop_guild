@@ -65,6 +65,10 @@ Máy tính đảm nhận các khâu nặng về tính toán và cần dữ liệ
 | Dây cắm **đực–cái** | 10 | Không có trong bảng mua sắm. 6 cho mic, 4 cho LCD |
 | Dây cắm **đực–đực** | 14 | Không có trong bảng mua sắm. Nối tới breadboard, ray nguồn và loa |
 
+![Ảnh các linh kiện](docs/parts.svg)
+
+Ảnh linh kiện lấy từ bảng vật tư (ảnh của nhà sản xuất, nhà bán). Linh kiện bạn nhận có thể khác đôi chút, hãy luôn đọc **tên chân in trên mạch**.
+
 ### Máy tính
 
 - Windows 10 hoặc 11, có Internet (cần cho nhận dạng giọng nói và dịch).
@@ -136,17 +140,27 @@ Nếu có Git: `git clone <địa-chỉ-repo-này>`. Nếu không, bấm **Code 
 - Không để mặt dưới các mô-đun chạm vào kim loại, đoạn dây thừa hay chân linh kiện.
 - Thấy chip nóng, có mùi khét hoặc đèn nguồn tắt: **tắt PB-503A và rút USB ngay**.
 
-### 3.2. Sơ đồ toàn bộ
-
-![Sơ đồ đi dây toàn bộ](docs/wiring.svg)
-
-### 3.3. Tìm đúng lỗ trên JA, JB, JC
+### 3.2. Tìm đúng lỗ trên JA, JB, JC
 
 Mỗi cổng có 12 lỗ, **chỉ dùng hàng trên (chân 1–6)**. Nhìn thẳng vào lỗ cắm, chân 1 ở **bên phải**, còn **GND (5)** và **3V3 (6)** ở bên trái.
 
 ![Cách đọc cổng Pmod](docs/pmod-guide.svg)
 
-### 3.4. Bảng nối dây
+### 3.3. Bước 1: Micro → JA
+
+![Nối micro](docs/mic.svg)
+
+### 3.4. Bước 2: LCD → mạch chuyển mức → JB
+
+![Nối LCD qua mạch chuyển mức](docs/lcd.svg)
+
+### 3.5. Bước 3: Mạch khuếch đại → JC và loa PB-503A
+
+![Nối mạch khuếch đại và loa](docs/speaker.svg)
+
+### 3.6. Sơ đồ toàn bộ và bảng nối dây
+
+![Sơ đồ đi dây toàn bộ](docs/wiring.svg)
 
 Nối theo **tên chân in trên mô-đun**. Cắm mạch chuyển mức và mạch khuếch đại lên breadboard của PB-503A.
 
@@ -177,7 +191,7 @@ Nối theo **tên chân in trên mô-đun**. Cắm mạch chuyển mức và m�
 
 Chân `GAIN` và `SD` của MAX98357A **để trống**.
 
-### 3.5. Kiểm tra trước khi cấp điện
+### 3.7. Kiểm tra trước khi cấp điện
 
 - [ ] Mọi dây ở Basys 3 cắm vào **hàng lỗ trên**, **JC6 để trống**.
 - [ ] Không có dây nào đi từ ray +5V về Basys 3.
